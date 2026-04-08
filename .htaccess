@@ -1,0 +1,112 @@
+<IfModule mod_rewrite.c>
+Options -Indexes
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} ^.*(Baiduspider|HTTrack|Yandex).*$ [NC]
+RewriteRule .* - [F,L]
+ErrorDocument 404 /client/layout/pages/global/error/404.php
+ErrorDocument 403 /client/layout/pages/global/error/404.php
+ErrorDocument 504 /client/layout/pages/global/error/504.php
+RewriteCond %{ENV:REDIRECT_STATUS} 403
+RewriteRule ^ - [L]
+RewriteRule ^obf-alom/download/(.*)$ /function/obf-php/alom/download/$1 [L]
+#==============================#
+# Assign Index
+RewriteRule ^install(|/)$ /client/layout/pages/install/ [L]
+RewriteRule ^trang-chu$ /dash.php [L]
+#RewriteRule ^xac-minh-email$ /client/layout/pages/global/menu/verify-email.php [L]
+RewriteRule ^thong-tin-thanh-toan$ /client/layout/pages/global/menu/tttt.php [L]
+RewriteRule ^fake-bill-chuyen-khoan$ /client/layout/pages/global/menu/fakebill.php [L]
+RewriteRule ^fake-so-du$ /client/layout/pages/global/menu/fakesodu.php [L]
+RewriteRule ^fake-bdsd$ /client/layout/pages/global/menu/fakebiendong.php [L]
+RewriteRule ^thue-goi$ /client/layout/pages/global/menu/thue-goi.php [L]
+RewriteRule ^thue-app-bank-ao$ /client/layout/pages/global/menu/thue-app-bank-ao.php [L]
+RewriteRule ^danh-muc/ma-nguon/?$ /client/layout/pages/global/menu/ma-nguon.php?page=1 [L]
+RewriteRule ^danh-muc/ma-nguon/trang/([0-9]+)/?$ /client/layout/pages/global/menu/ma-nguon.php?page=$1 [L]
+RewriteRule ^thong-tin-goi$ /client/layout/pages/global/menu/info-vip.php [L]
+RewriteRule ^nap-tien/([^/]+)/(?:send|transfer)$ /client/layout/pages/global/menu/nap-tien.php [L]
+RewriteRule ^nap-tien/the-cao$ /client/layout/pages/global/menu/the-cao.php [L]
+RewriteRule ^fake-bill/mb-bank$ /client/layout/pages/global/sub-page/bill/mb-bank.php [L]
+RewriteRule ^fake-bill/mb-bank-noel$ /client/layout/pages/global/sub-page/bill/mb-bank-noel.php [L]
+RewriteRule ^fake-bill/mb-bank-tet$ /client/layout/pages/global/sub-page/bill/mb-bank-tet.php [L]
+RewriteRule ^fake-bill/vietcombank$ /client/layout/pages/global/sub-page/bill/vietcombank.php [L]
+RewriteRule ^fake-bill/techcombank$ /client/layout/pages/global/sub-page/bill/techcombank.php [L]
+RewriteRule ^fake-bill/vietinbank$ /client/layout/pages/global/sub-page/bill/vietinbank.php [L]
+RewriteRule ^fake-bill/acb$ /client/layout/pages/global/sub-page/bill/acb.php [L]
+RewriteRule ^fake-bill/momo$ /client/layout/pages/global/sub-page/bill/momo.php [L]
+RewriteRule ^fake-bill/zalopay$ /client/layout/pages/global/sub-page/bill/zalopay.php [L]
+RewriteRule ^fake-bill/tp-bank$ /client/layout/pages/global/sub-page/bill/tpbank.php [L]
+RewriteRule ^fake-bill/vp-bank$ /client/layout/pages/global/sub-page/bill/vpbank.php [L]
+RewriteRule ^fake-bill/msb$ /client/layout/pages/global/sub-page/bill/msb.php [L]
+RewriteRule ^fake-bill/agribank$ /client/layout/pages/global/sub-page/bill/agribank.php [L]
+RewriteRule ^fake-so-du/vietinbank$ /client/layout/pages/global/sub-page/so-du/vietinbank.php [L]
+RewriteRule ^fake-so-du/momo$ /client/layout/pages/global/sub-page/so-du/momo.php [L]
+RewriteRule ^fake-so-du/mb-bank$ /client/layout/pages/global/sub-page/so-du/mb-bank.php [L]
+RewriteRule ^fake-so-du/zalopay$ /client/layout/pages/global/sub-page/so-du/zalopay.php [L]
+RewriteRule ^fake-so-du/acb$ /client/layout/pages/global/sub-page/so-du/acb.php [L]
+RewriteRule ^fake-bdsd/mb-bank$ /client/layout/pages/global/sub-page/bdsd/mb-bank.php [L]
+RewriteRule ^fake-bdsd/techcombank$ /client/layout/pages/global/sub-page/bdsd/techcombank.php [L]
+RewriteRule ^tao-qr/cccd$ /client/layout/pages/global/sub-page/giay-to/qr-cccd.php [L]
+RewriteRule ^fake-cccd$ /client/layout/pages/global/sub-page/giay-to/cccd.php [L]
+# RewriteRule ^tools/spam-sms$ /client/layout/pages/global/sub-page/tools/spam-sms.php [L]
+# RewriteRule ^tools/obfuscate-javascript$ /client/layout/pages/global/sub-page/tools/obf-js.php [L]
+# RewriteRule ^tools/spam-ngl-link$ /client/layout/pages/global/sub-page/tools/spam-ngl.php [L]
+# RewriteRule ^tools/encoder-php-online$ /client/layout/pages/global/sub-page/tools/encode-php.php [L]
+# RewriteRule ^tools/tao-subdomain-mien-phi$ /client/layout/pages/global/sub-page/tools/generator-subdomain.php [L]
+#RewriteRule ^tiktok/tang-luot-xem-mien-phi$ /client/layout/pages/global/sub-page/social/tiktok/buff-view.php [L]
+RewriteRule ^bad-error$ /client/layout/pages/global/error/bad-error.php [L]
+#==============================#
+# Assign Users
+RewriteRule ^oauth/(dang-nhap|login|signIn)$ /client/layout/pages/auth/dang-nhap.php [L]
+RewriteRule ^oauth/(dang-ky|register|signUp)$ /client/layout/pages/auth/dang-ky.php [L]
+RewriteRule ^oauth/(dang-xuat|logout|kill-log)$ /client/layout/pages/auth/dang-xuat.php [L]
+RewriteRule ^oauth/(quen-mat-khau|forgot-password|recover-password)$ /client/layout/pages/auth/quen-mat-khau.php [L]
+RewriteRule ^user/([^/]+)/settings/?$ /client/layout/pages/user/profile.php [L]
+RewriteRule ^lich-su/nap-tien$ /client/layout/pages/global/menu/lich-su-nap-tien.php [L]
+RewriteRule ^lich-su/mua-goi$ /client/layout/pages/global/menu/lich-su-mua-goi.php [L]
+RewriteRule ^lich-su/tao-bill$ /client/layout/pages/global/menu/lich-su-tao-bill.php [L]
+#==============================#
+# Assign Admin
+RewriteRule ^admin/auth/logout$ /admin/auth/logout.php [L]
+RewriteRule ^admin/dashboard$ /admin/index.php [L]
+RewriteRule ^admin/create/newfeeds$ /admin/add-newfeeds.php [L]
+RewriteRule ^admin/newfeeds/list$ /admin/newfeeds-list.php [L]
+RewriteRule ^admin/create/product$ /admin/add-product.php [L]
+RewriteRule ^admin/history/product$ /admin/history-product.php [L]
+RewriteRule ^admin/users/list$ /admin/user-list.php [L]
+RewriteRule ^admin/users/banned$ /admin/user-banned.php [L]
+RewriteRule ^admin/history/bank$ /admin/bank.php [L]
+RewriteRule ^admin/history/card$ /admin/card.php [L]
+RewriteRule ^admin/manager/payment$ /admin/payment.php [L]
+RewriteRule ^admin/activity/log$ /admin/activity.php [L]
+RewriteRule ^admin/manager/plan$ /admin/plan.php [L]
+RewriteRule ^admin/history/plan$ /admin/history-plan.php [L]
+RewriteRule ^admin/users/edit/([0-9a-zA-Z]+)$ /admin/edit-user.php [L]
+RewriteRule ^admin/history/bill$ /admin/bill.php [L]
+RewriteRule ^admin/cron-jobs$ /admin/cron-jobs.php [L]
+RewriteRule ^admin/settings(/.*)?$ /admin/settings.php [L]
+RewriteRule ^admin/tutorial-of-admin$ /admin/tutorial.php [L]
+#==============================#s
+# Assign API
+RewriteRule ^call-back/api/auto-bank$ /function/call-back/api/auto-bank.php [L]
+RewriteRule ^call-back/api/n$ /function/call-back/api/notify.ini.php [L]
+RewriteRule ^call-back/api/card5s$ /function/call-back/api/card5s.php [L]
+RewriteRule ^call-back/api/thesieure$ /function/call-back/api/thesieure.php [L]
+RewriteRule ^call-back/api/spam-sms$ /function/call-back/api/spam-sms.php [L]
+RewriteRule ^call-back/api/spam-ngl$ /function/call-back/api/spam-ngl.php [L]
+RewriteRule ^log$ /function/call-back/controller/log.php [L]
+RewriteRule ^cron-jobs/global$ /function/cron/global.php [L]
+RewriteRule ^call-back/lavender$ /function/insert/alert/vip.ini.php [L]
+#==============================#
+# Assign Ajax
+RewriteRule ^ajax/global/users$ /app/ajax/global/users/ajax-user.php [L]
+RewriteRule ^ajax/global/admin$ /app/ajax/global/admin/ajax-admin.php [L]
+RewriteRule ^ajax/global/default$ /app/ajax/global/default/ws-demo.php [L]
+RewriteRule ^ajax/global/default/stats$ /app/ajax/global/default/stats.php [L]
+RewriteRule ^ajax/global/installer$ /app/ajax/global/default/installer.php [L]
+#==============================#
+<FilesMatch "(install\.lock|fakebill\.sql|robots\.txt)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+#==============================#
+</IfModule>
